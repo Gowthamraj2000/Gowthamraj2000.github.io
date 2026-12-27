@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Gowthamraj Kumaravel — Full Stack Developer & AI Engineer from Coimbatore, India. React, .NET 8, Flutter, Azure OpenAI, RAG and AI agents.">
+<link rel="icon" href="data:,">
+<title>Gowthamraj Kumaravel — Full Stack Developer & AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060913; --bg2:#090e1d; --panel:#0d1326; --panel2:#111a33;
+  --ink:#eef1ff; --muted:#a4adc9; --faint:#6f7896;
+  --line:rgba(148,163,255,.16); --line2:rgba(148,163,255,.28);
+  --cyan:#22d3ee; --violet:#8b5cf6; --pink:#f472b6; --lime:#a3e635; --amber:#fbbf24;
+  --grad:linear-gradient(92deg,var(--cyan),var(--violet) 55%,var(--pink));
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Outfit",system-ui,sans-serif;font-size:17px;line-height:1.65;
+  overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--violet);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
+img{max-width:100%;display:block}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* ambient background */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(139,92,246,.20),transparent 60%),
+  radial-gradient(800px 500px at -10% 30%,rgba(34,211,238,.13),transparent 60%),
+  radial-gradient(700px 500px at 60% 110%,rgba(244,114,182,.10),transparent 60%),
+  var(--bg)}
+.aurora::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(148,163,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,255,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+#spot{position:fixed;width:560px;height:560px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(99,102,241,.14),transparent 65%);
+  transform:translate(-50%,-50%);left:50%;top:20%}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:80}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:70;
+  background:rgba(6,9,19,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:11px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.12rem;letter-spacing:.01em;white-space:nowrap}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;
+  font-family:"JetBrains Mono",monospace;font-size:.82rem;font-weight:700;color:#fff;flex:none;
+  box-shadow:0 8px 24px rgba(139,92,246,.45)}
+.logo small{display:block;font-family:"Outfit",sans-serif;font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{padding:9px 13px;border-radius:999px;color:var(--muted);font-weight:500;font-size:.95rem;transition:.25s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);background:rgba(148,163,255,.12)}
+.nav-cta{margin-left:8px;padding:10px 18px;border-radius:999px;background:var(--ink);color:#0a0f22;font-weight:700;font-size:.95rem;transition:.25s;white-space:nowrap}
+.nav-cta:hover{background:var(--cyan);transform:translateY(-1px)}
+
+/* hero */
+.hero{position:relative;padding:138px 0 70px}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none;
+  mask-image:linear-gradient(to bottom,#000 55%,transparent 98%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.avail{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border:1px solid var(--line2);border-radius:999px;
+  background:rgba(13,19,38,.7);font-size:.86rem;font-weight:600;color:#d6dbf5}
+.avail .dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(163,230,53,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(163,230,53,0)}100%{box-shadow:0 0 0 0 rgba(163,230,53,0)}}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;line-height:.98;letter-spacing:-.015em;
+  font-size:clamp(2.9rem,7.2vw,5.4rem);margin:24px 0 6px}
+h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role-line{font-family:"JetBrains Mono",monospace;font-size:clamp(1rem,2.4vw,1.3rem);color:var(--cyan);min-height:1.7em}
+.role-line .prompt{color:var(--faint)}
+.caret{display:inline-block;width:9px;height:1.05em;background:var(--pink);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{color:var(--muted);font-size:1.13rem;max-width:36em;margin-top:16px}
+.lede strong{color:var(--ink);font-weight:600}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:1rem;transition:.25s;border:1px solid transparent}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 34px rgba(139,92,246,.42)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(139,92,246,.55)}
+.btn-ghost{border-color:var(--line2);background:rgba(13,19,38,.6);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:var(--faint);font-size:.93rem;font-weight:500}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta svg{width:16px;height:16px;color:var(--cyan)}
+
+/* portrait */
+.portrait-zone{position:relative;justify-self:center;width:min(380px,86vw)}
+.portrait-frame{position:relative;border-radius:190px 190px 28px 28px;padding:3px;background:var(--grad);
+  box-shadow:0 34px 80px rgba(0,0,0,.55),0 0 70px rgba(139,92,246,.30)}
+.avatar-stage{position:relative;width:100%;aspect-ratio:4/4.7;border-radius:187px 187px 25px 25px;overflow:hidden;
+  background:
+    radial-gradient(420px 320px at 50% 30%,rgba(139,92,246,.42),transparent 65%),
+    radial-gradient(300px 240px at 82% 88%,rgba(34,211,238,.25),transparent 65%),
+    linear-gradient(170deg,#18224a,#0b1024 72%)}
+.avatar-stage::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(148,163,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,255,.09) 1px,transparent 1px);
+  background-size:34px 34px;mask-image:radial-gradient(ellipse 85% 70% at 50% 42%,#000 25%,transparent 78%)}
+.avatar-stage::after{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;left:13%;top:9%;
+  border:2px dashed rgba(148,197,255,.4);animation:spin 34s linear infinite}
+.avatar-stage .hero-avatar{position:absolute;left:50%;bottom:4%;height:90%;aspect-ratio:240/330;transform:translateX(-50%);z-index:1;
+  filter:drop-shadow(0 22px 30px rgba(0,0,0,.45))}
+.stage-tag{position:absolute;z-index:2;font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:700;
+  padding:7px 12px;border-radius:10px;background:rgba(6,9,19,.72);border:1px solid var(--line2);animation:floaty 5s ease-in-out infinite}
+.stage-tag.t1{top:16%;left:7%;color:var(--cyan)}
+.stage-tag.t2{top:30%;right:6%;color:var(--pink);animation-delay:-2.2s}
+.stage-tag.t3{bottom:24%;left:6%;color:var(--lime);animation-delay:-3.4s}
+
+/* ---- cartoon avatar character (shared by hero + running companion) ---- */
+.avatar-svg{display:block;overflow:visible}
+.avatar-svg .av-body{animation:avIdle 2.6s ease-in-out infinite}
+.avatar-svg .av-eye{transform-box:fill-box;transform-origin:center;animation:avBlink 4.8s infinite}
+.avatar-svg .leg-l,.avatar-svg .leg-r{transform-box:fill-box;transform-origin:50% 2%}
+.avatar-svg .arm-l,.avatar-svg .arm-r{transform-box:fill-box;transform-origin:50% 6%}
+.avatar-svg .av-head{transform-box:fill-box;transform-origin:50% 92%}
+@keyframes avIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes avBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes avWave{0%,100%{transform:rotate(-140deg)}50%{transform:rotate(-162deg)}}
+@keyframes avBob{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+@keyframes avLegA{from{transform:rotate(27deg)}to{transform:rotate(-27deg)}}
+@keyframes avLegB{from{transform:rotate(-27deg)}to{transform:rotate(27deg)}}
+@keyframes avArmA{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes avArmB{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+@keyframes avShadow{from{transform:scaleX(1);opacity:.9}to{transform:scaleX(.78);opacity:.55}}
+.hero-avatar .leg-l{transform:rotate(4deg)}
+.hero-avatar .leg-r{transform:rotate(-4deg)}
+.hero-avatar .arm-r{animation:avWave 1.9s ease-in-out infinite}
+.hero-avatar .arm-l{transform:rotate(7deg)}
+.hero-avatar .av-head{animation:avTilt 3.4s ease-in-out infinite}
+@keyframes avTilt{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+
+/* ---- running companion along the bottom ---- */
+#buddy{position:fixed;left:0;right:0;z-index:60;pointer-events:none;
+  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);height:0}
+.buddy-track{position:absolute;left:18px;right:18px;bottom:-4px;height:3px;border-radius:3px;
+  background:repeating-linear-gradient(90deg,rgba(148,163,255,.35) 0 10px,transparent 10px 20px)}
+.buddy-track-fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:3px;background:var(--grad);
+  box-shadow:0 0 12px rgba(139,92,246,.7)}
+#buddyMover{position:absolute;left:0;bottom:0;width:96px;will-change:transform}
+#buddyLean{transition:transform .3s ease;transform-origin:50% 92%}
+#buddy.dir-right #buddyLean{transform:rotate(4deg)}
+#buddy.dir-left #buddyLean{transform:rotate(-4deg)}
+#buddyBtn{pointer-events:auto;display:block;width:96px;height:118px;padding:0;cursor:pointer;
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+#buddyBtn .avatar-svg{width:100%;height:100%}
+#buddyBtn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:16px}
+.speed-lines{position:absolute;top:34%;width:44px;height:34px;opacity:0;transition:opacity .2s;pointer-events:none}
+.speed-lines i{display:block;height:3px;border-radius:3px;margin:7px 0;background:linear-gradient(90deg,transparent,var(--cyan))}
+.speed-lines i:nth-child(2){background:linear-gradient(90deg,transparent,var(--pink));width:78%}
+.speed-lines i:nth-child(3){width:60%}
+#buddy.dir-right .speed-lines{right:calc(100% - 6px)}
+#buddy.dir-left .speed-lines{left:calc(100% - 6px);transform:scaleX(-1)}
+#buddy.is-running .speed-lines{opacity:.95}
+#buddy.is-running .av-body{animation:avBob var(--run-speed,.3s) ease-in-out infinite alternate}
+#buddy.is-running .leg-l{animation:avLegA var(--run-speed,.3s) ease-in-out infinite alternate}
+#buddy.is-running .leg-r{animation:avLegB var(--run-speed,.3s) ease-in-out infinite alternate}
+#buddy.is-running .arm-l{animation:avArmA var(--run-speed,.3s) ease-in-out infinite alternate}
+#buddy.is-running .arm-r{animation:avArmB var(--run-speed,.3s) ease-in-out infinite alternate}
+#buddy.is-running .av-shadow{transform-box:fill-box;transform-origin:center;animation:avShadow var(--run-speed,.3s) ease-in-out infinite alternate}
+#buddy.is-presenting .arm-r{animation:avWave 1.5s ease-in-out infinite}
+#buddy.is-presenting .arm-l{transform:rotate(10deg)}
+#buddy.is-presenting .av-head{animation:avTilt 2.8s ease-in-out infinite}
+#buddy.is-presenting .leg-l{transform:rotate(5deg)}
+#buddy.is-presenting .leg-r{transform:rotate(-5deg)}
+
+/* speech bubble */
+#buddyBubble{position:absolute;left:50%;bottom:calc(100% + 16px);width:262px;display:none;
+  background:linear-gradient(165deg,#18224a,#0d1326);border:1px solid var(--line2);border-radius:18px;
+  padding:15px 38px 13px 17px;box-shadow:0 24px 54px rgba(0,0,0,.6);
+  transform:translateX(calc(-50% + var(--bubble-shift,0px)))}
+#buddyBubble.show{display:block;pointer-events:auto;animation:bubblePop .36s cubic-bezier(.2,1.35,.4,1)}
+@keyframes bubblePop{
+  from{opacity:0;transform:translateX(calc(-50% + var(--bubble-shift,0px))) translateY(12px) scale(.9)}
+  to{opacity:1;transform:translateX(calc(-50% + var(--bubble-shift,0px))) translateY(0) scale(1)}}
+#buddyBubble::after{content:"";position:absolute;bottom:-8px;left:calc(50% - var(--bubble-shift,0px));
+  width:15px;height:15px;transform:translateX(-50%) rotate(45deg);
+  background:#0d1326;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+#buddyBubble .bb-label{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--cyan)}
+#buddyBubble h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.12rem;font-weight:800;line-height:1.2;margin:3px 0 5px}
+#buddyBubble p{color:var(--muted);font-size:.9rem;line-height:1.5}
+#buddyClose{position:absolute;top:6px;right:6px;width:30px;height:30px;min-height:30px;border-radius:50%;
+  display:grid;place-items:center;color:var(--muted);font-size:.85rem;transition:.2s}
+#buddyClose:hover{color:var(--pink);background:rgba(244,114,182,.12)}
+.bb-dots{display:flex;gap:5px;margin-top:11px}
+.bb-dots i{width:7px;height:7px;border-radius:99px;background:rgba(148,163,255,.3);transition:.3s}
+.bb-dots i.on{width:20px;background:var(--grad)}
+@media(max-width:640px){
+  #buddyMover,#buddyBtn{width:66px}
+  #buddyBtn{height:86px}
+  #buddyBubble{width:min(228px,74vw);padding:13px 34px 11px 15px}
+  #buddyBubble p{font-size:.86rem}
+  .speed-lines{width:32px}
+  footer{padding-bottom:130px}
+}
+@media(min-width:641px){footer{padding-bottom:150px}}
+.portrait-card{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);width:max-content;max-width:94%;
+  background:rgba(13,19,38,.88);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:16px;
+  padding:12px 20px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.portrait-card b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.02rem;display:block;line-height:1.3}
+.portrait-card span{color:var(--muted);font-size:.85rem}
+.chip-float{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;
+  background:rgba(13,19,38,.9);border:1px solid var(--line2);font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:500;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);animation:floaty 5s ease-in-out infinite;white-space:nowrap;z-index:2}
+.chip-float i{width:8px;height:8px;border-radius:50%;flex:none}
+.cf1{top:9%;left:-52px}.cf1 i{background:var(--cyan)}
+.cf2{top:34%;right:-58px;animation-delay:-1.6s}.cf2 i{background:var(--pink)}
+.cf3{bottom:20%;left:-64px;animation-delay:-3s}.cf3 i{background:var(--violet)}
+.cf4{bottom:42%;right:-46px;animation-delay:-.8s}.cf4 i{background:var(--lime)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.orbit-badge{position:absolute;top:-34px;right:-16px;width:104px;height:104px;z-index:3}
+.orbit-badge svg{width:100%;height:100%;animation:spin 16s linear infinite}
+.orbit-badge text{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:2.6px;fill:var(--muted);text-transform:uppercase}
+.orbit-core{position:absolute;inset:0;display:grid;place-items:center;font-size:1.35rem;color:var(--cyan)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* stats */
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:86px}
+.stat{background:linear-gradient(160deg,rgba(17,26,51,.9),rgba(13,19,38,.65));border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 22px;transition:.3s}
+.stat:hover{border-color:var(--line2);transform:translateY(-4px)}
+.stat .num{font-family:"Bricolage Grotesque",sans-serif;font-size:2.5rem;font-weight:800;line-height:1}
+.stat .num em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat p{color:var(--muted);font-size:.94rem;margin-top:8px;line-height:1.45}
+
+/* marquee */
+.marquee{margin-top:64px;border-block:1px solid var(--line);padding:16px 0;overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.15rem;color:var(--faint);
+  padding:0 18px;white-space:nowrap;display:inline-flex;align-items:center;gap:36px}
+.marquee-track span::after{content:"✦";color:var(--violet);font-size:.8rem}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:96px 0 10px}
+.sec-head{max-width:720px;margin-bottom:44px}
+.sec-tag{font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--cyan);letter-spacing:.08em}
+.sec-head h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;line-height:1.08;margin:12px 0 12px;letter-spacing:-.01em}
+.sec-head h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head p{color:var(--muted);font-size:1.06rem}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;position:relative;overflow:hidden;transition:.3s}
+.tile:hover{border-color:var(--line2);transform:translateY(-4px)}
+.tile.wide{grid-column:span 2}
+.tile h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.32rem;font-weight:700;margin:16px 0 8px;line-height:1.25}
+.tile p{color:var(--muted);font-size:.98rem}
+.tile-icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center}
+.tile-icon svg{width:25px;height:25px}
+.ti-cyan{background:rgba(34,211,238,.13);color:var(--cyan)}
+.ti-violet{background:rgba(139,92,246,.16);color:#c4b5fd}
+.ti-pink{background:rgba(244,114,182,.13);color:var(--pink)}
+.ti-lime{background:rgba(163,230,53,.12);color:var(--lime)}
+.codebox{margin-top:20px;background:#070b18;border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+  font-family:"JetBrains Mono",monospace;font-size:.83rem;line-height:1.75;overflow-x:auto;white-space:pre;color:#c7cdf0}
+.codebox .k{color:var(--pink)}.codebox .s{color:var(--lime)}.codebox .f{color:var(--cyan)}.codebox .c{color:var(--faint)}
+.rag{display:flex;align-items:center;gap:8px;margin-top:22px;flex-wrap:wrap}
+.rag span{font-family:"JetBrains Mono",monospace;font-size:.74rem;padding:8px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(6,9,19,.55)}
+.rag b{color:var(--violet);font-weight:400}
+.tile-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tile-tags span{font-size:.82rem;font-weight:600;color:#cdd4f5;background:rgba(148,163,255,.1);border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+
+/* timeline */
+.timeline{position:relative;max-width:860px}
+.timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-fill{position:absolute;left:11px;top:8px;width:2px;height:0;background:var(--grad);border-radius:2px}
+.job{position:relative;padding:0 0 44px 52px}
+.job:last-child{padding-bottom:6px}
+.job-dot{position:absolute;left:2px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--bg);
+  border:3px solid var(--violet);z-index:1}
+.job.now .job-dot{border-color:var(--cyan);box-shadow:0 0 0 6px rgba(34,211,238,.14)}
+.job-card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--radius);padding:28px 30px;transition:.3s}
+.job-card:hover{border-color:var(--line2)}
+.job-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.job-top h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.42rem;font-weight:700}
+.job-co{color:var(--cyan);font-weight:700}
+.job-when{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted);
+  border:1px solid var(--line2);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.job-when.live{color:var(--lime);border-color:rgba(163,230,53,.4)}
+.job-card ul{list-style:none;margin-top:16px;display:grid;gap:10px}
+.job-card li{color:var(--muted);padding-left:26px;position:relative;font-size:.99rem}
+.job-card li::before{content:"▸";position:absolute;left:4px;color:var(--violet)}
+.job-card li strong{color:var(--ink);font-weight:600}
+.phase{margin-top:18px;border-top:1px dashed var(--line2);padding-top:16px}
+.phase h4{font-size:.95rem;font-weight:700;color:#d6dbf5}
+.phase h4 span{color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:500;margin-left:8px}
+
+/* filters + projects */
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:30px}
+.filter-btn{padding:10px 19px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);font-weight:600;font-size:.94rem;transition:.25s}
+.filter-btn:hover{color:var(--ink);border-color:var(--cyan)}
+.filter-btn.on{background:var(--ink);color:#0a0f22;border-color:var(--ink)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.proj{text-align:left;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:0;transition:.3s;position:relative;overflow:hidden;width:100%}
+.proj::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--grad);opacity:0;transition:.3s}
+.proj:hover{transform:translateY(-6px);border-color:var(--line2);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.proj:hover::before{opacity:1}
+.proj.hide{display:none}
+.proj-cat{font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.proj h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;font-weight:700;line-height:1.25;margin:10px 0 9px}
+.proj p{color:var(--muted);font-size:.96rem;flex:1}
+.proj-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.proj-tags span{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:#cdd4f5;background:rgba(148,163,255,.09);
+  border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.proj-more{margin-top:18px;font-weight:700;font-size:.92rem;color:var(--pink);display:inline-flex;gap:7px;align-items:center}
+.proj-more svg{width:15px;height:15px;transition:.25s}
+.proj:hover .proj-more svg{transform:translateX(4px)}
+
+/* skills */
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill-group{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.3s}
+.skill-group.hide{display:none}
+.skill-group:hover{border-color:var(--line2)}
+.skill-group h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.18rem;font-weight:700;display:flex;align-items:center;gap:11px}
+.skill-group h3 .tile-icon{width:40px;height:40px;border-radius:12px}
+.skill-group h3 .tile-icon svg{width:20px;height:20px}
+.skill-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.skill-chips span{font-weight:600;font-size:.9rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);
+  background:rgba(6,9,19,.45);transition:.22s;cursor:default}
+.skill-chips span:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+
+/* certs + edu */
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+.panel-box{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.panel-box>h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;font-weight:700;margin-bottom:20px}
+.cert{display:flex;gap:16px;padding:17px 0;border-top:1px solid var(--line);align-items:flex-start}
+.cert:first-of-type{border-top:0;padding-top:2px}
+.cert-badge{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.8rem}
+.cert b{display:block;font-size:1.02rem;line-height:1.4}
+.cert span{color:var(--muted);font-size:.92rem}
+.edu{padding:17px 0;border-top:1px solid var(--line)}
+.edu:first-of-type{border-top:0;padding-top:2px}
+.edu b{display:block;font-size:1.02rem;line-height:1.4}
+.edu span{color:var(--muted);font-size:.92rem;display:block}
+.edu .when{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--cyan)}
+.cgpa{display:inline-block;margin-top:7px;font-weight:700;font-size:.85rem;color:var(--lime);
+  border:1px solid rgba(163,230,53,.4);padding:3px 11px;border-radius:999px}
+
+/* contact */
+.contact{padding-bottom:110px}
+.contact-box{position:relative;text-align:center;border-radius:32px;padding:74px 30px;overflow:hidden;
+  background:linear-gradient(160deg,#141d3d,#0b1024 60%);border:1px solid var(--line2)}
+.contact-box::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;left:50%;top:-420px;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(139,92,246,.4),transparent 65%)}
+.contact-box>*{position:relative}
+.contact-box h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(2.3rem,6vw,4rem);font-weight:800;line-height:1.05}
+.contact-box h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact-box p{color:var(--muted);max-width:34em;margin:18px auto 0;font-size:1.07rem}
+.roles{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:28px}
+.roles span{font-family:"JetBrains Mono",monospace;font-size:.8rem;padding:8px 15px;border-radius:999px;border:1px solid var(--line2);background:rgba(6,9,19,.5)}
+.contact-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:13px;margin-top:36px}
+.email-row{display:inline-flex;align-items:center;gap:10px;margin-top:30px;flex-wrap:wrap;justify-content:center}
+.email-row code{font-family:"JetBrains Mono",monospace;font-size:.95rem;color:#d6dbf5;background:rgba(6,9,19,.55);
+  border:1px solid var(--line);padding:11px 17px;border-radius:12px;word-break:break-all}
+.copy-btn{padding:11px 18px;border-radius:12px;border:1px solid var(--line2);font-weight:700;font-size:.92rem;transition:.25s}
+.copy-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--faint);font-size:.92rem}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.foot a{color:var(--muted);font-weight:600;padding:6px 2px}
+.foot a:hover{color:var(--cyan)}
+
+/* modal */
+.modal-back{position:fixed;inset:0;background:rgba(3,5,12,.78);backdrop-filter:blur(8px);z-index:90;
+  display:none;place-items:center;padding:20px}
+.modal-back.open{display:grid}
+.modal{background:linear-gradient(170deg,#141d3d,#0c1226);border:1px solid var(--line2);border-radius:26px;
+  max-width:620px;width:100%;max-height:86vh;overflow:auto;padding:38px;position:relative;
+  animation:pop .32s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.92) translateY(16px);opacity:0}}
+.modal h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.8rem;font-weight:800;line-height:1.15;margin:10px 40px 12px 0}
+.modal p{color:var(--muted)}
+.modal ul{list-style:none;margin:18px 0;display:grid;gap:10px}
+.modal li{color:var(--muted);padding-left:26px;position:relative}
+.modal li::before{content:"▸";position:absolute;left:4px;color:var(--cyan)}
+.modal-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);
+  display:grid;place-items:center;font-size:1.05rem;transition:.25s}
+.modal-close:hover{border-color:var(--pink);color:var(--pink);transform:rotate(90deg)}
+
+/* reveal */
+.reveal.in{animation:rise .6s cubic-bezier(.2,.8,.3,1) both}
+.reveal.d1.in{animation-delay:.08s}.reveal.d2.in{animation-delay:.16s}.reveal.d3.in{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+@media(max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:78px}
+  .portrait-zone{margin-bottom:14px}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .projects,.skill-grid{grid-template-columns:repeat(2,1fr)}
+  .duo{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 34px)}
+  .hero{padding-top:112px}
+  .stats{grid-template-columns:repeat(2,1fr);margin-top:72px}
+  .stat .num{font-size:2rem}
+  .bento,.projects,.skill-grid{grid-template-columns:1fr}
+  .tile.wide{grid-column:span 1}
+  section{padding-top:72px}
+  .cf1{left:-8px}.cf3{left:-10px}.cf2{right:-8px}.cf4{right:-6px}
+  .chip-float{font-size:.72rem;padding:8px 12px}
+  .orbit-badge{width:86px;height:86px;top:-26px;right:2px}
+  .job{padding-left:42px}
+  .job-card{padding:23px 20px}
+  .job-when{margin-left:0}
+  .modal{padding:30px 24px}
+  .contact-box{padding:54px 20px}
+  .nav-cta{padding:9px 15px;margin-left:auto}
+  .logo small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal.in{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<div id="spot" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Gowthamraj Kumaravel — home">
+      <span class="logo-mark">GK</span>
+      <span>Gowthamraj<small>Full Stack · AI Engineer</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Hire me</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="avail"><span class="dot"></span>Open to opportunities — India &amp; abroad, ready to relocate</span>
+          <h1>Gowthamraj<br><span class="grad">Kumaravel</span></h1>
+          <p class="role-line"><span class="prompt">&gt; </span><span id="roleText">Full Stack Developer</span><span class="caret" aria-hidden="true"></span></p>
+          <p class="lede">I build products end to end — <strong>React &amp; .NET 8</strong> enterprise platforms used worldwide, <strong>Flutter</strong> apps on the Play Store and App Store, and <strong>AI features</strong> with Azure OpenAI, RAG and agents. 3 years 9 months turning legacy systems and healthcare workflows into fast, modern software.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#projects">Explore my work
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/gowthamraj-kumaravel-223149218" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.1 21 14.3V21h-4v-5.9c0-1.4-.03-3.2-1.96-3.2-1.96 0-2.26 1.53-2.26 3.1V21H9z"/></svg>
+              LinkedIn</a>
+            <a class="btn btn-ghost" href="mailto:gowthamraj2392000@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              Email me</a>
+          </div>
+          <div class="hero-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.3-7-11a7 7 0 1 1 14 0c0 5.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Coimbatore, India</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Software Developer at McWane India</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>Products deployed worldwide</span>
+          </div>
+        </div>
+
+        <div class="portrait-zone" id="portraitZone">
+          <div class="orbit-badge" aria-hidden="true">
+            <svg viewBox="0 0 104 104">
+              <defs><path id="circ" d="M52,52 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
+              <text><textPath href="#circ">Full Stack · AI Engineer · Builder ·</textPath></text>
+            </svg>
+            <span class="orbit-core">✦</span>
+          </div>
+          <span class="chip-float cf1"><i></i>React + TypeScript</span>
+          <span class="chip-float cf2"><i></i>Azure OpenAI · RAG</span>
+          <span class="chip-float cf3"><i></i>.NET 8 Web APIs</span>
+          <span class="chip-float cf4"><i></i>Flutter</span>
+          <div class="portrait-frame">
+            <div class="avatar-stage">
+              <span class="stage-tag t1">&lt;/&gt;</span>
+              <span class="stage-tag t2">{ AI }</span>
+              <span class="stage-tag t3">RAG →</span>
+              <svg class="avatar-svg hero-avatar" viewBox="0 0 240 330" role="img" aria-label="Cartoon avatar of Gowthamraj Kumaravel waving hello">
+                <ellipse class="av-shadow" cx="120" cy="314" rx="54" ry="9" fill="rgba(0,0,0,.4)"/>
+                <g class="av-body">
+                  <g class="leg-l">
+                    <path d="M92 196h27l-3 90H95z" fill="#232c4d"/>
+                    <path d="M93 284h24q4 0 4 6v10q0 6-6 6H89q-8 0-7-8 1-10 11-14z" fill="#22d3ee"/>
+                    <rect x="81" y="303" width="41" height="7" rx="3.5" fill="#eef1ff"/>
+                  </g>
+                  <g class="leg-r">
+                    <path d="M121 196h27l3 90h-21z" fill="#1b2340"/>
+                    <path d="M147 284h-24q-4 0-4 6v10q0 6 6 6h26q8 0 7-8-1-10-11-14z" fill="#f472b6"/>
+                    <rect x="118" y="303" width="41" height="7" rx="3.5" fill="#eef1ff"/>
+                  </g>
+                  <g class="arm-l">
+                    <path d="M78 126q-20 7-22 34l5 48q2 11 13 10l11-2V150q0-20-7-24z" fill="#a7abd4"/>
+                    <path d="M61 198l24-3 1 14-24 3z" fill="#8f96c4"/>
+                    <circle cx="72" cy="224" r="11.5" fill="#b5794e"/>
+                  </g>
+                  <g class="arm-r">
+                    <path d="M162 126q20 7 22 34l-5 48q-2 11-13 10l-11-2V150q0-20 7-24z" fill="#a7abd4"/>
+                    <path d="M179 198l-24-3-1 14 24 3z" fill="#8f96c4"/>
+                    <circle cx="168" cy="224" r="11.5" fill="#b5794e"/>
+                    <circle cx="177" cy="215" r="5" fill="#b5794e"/>
+                  </g>
+                  <rect x="107" y="100" width="26" height="28" rx="9" fill="#9c6540"/>
+                  <path d="M90 120h60l7 96H83z" fill="#f4f6ff"/>
+                  <path d="M120 116l-33 9q-17 6-18 32l5 66q1 10 12 9l19-2 5-80q2-22 10-34z" fill="#b9bde0"/>
+                  <path d="M120 116l33 9q17 6 18 32l-5 66q-1 10-12 9l-19-2-5-80q-2-22-10-34z" fill="#aeb3d9"/>
+                  <path d="M120 116l-15 4 9 30 6-18z" fill="#8f96c4"/>
+                  <path d="M120 116l15 4-9 30-6-18z" fill="#7e86b8"/>
+                  <path d="M104 122q16 12 32 0l-4 14q-12 7-24 0z" fill="#e3e7ff"/>
+                  <rect x="146" y="166" width="13" height="9" rx="2" transform="rotate(-8 152 170)" fill="#f472b6"/>
+                  <circle cx="106" cy="196" r="3.4" fill="#6d74a8"/>
+                  <circle cx="134" cy="196" r="3.4" fill="#6d74a8"/>
+                  <g class="av-head">
+                    <circle cx="77" cy="78" r="9.5" fill="#a66a42"/>
+                    <circle cx="163" cy="78" r="9.5" fill="#a66a42"/>
+                    <path d="M78 64q0-36 42-36t42 36q0 44-25 58-17 9-34 0Q78 108 78 64z" fill="#b5794e"/>
+                    <path d="M84 90q5 27 23 34 13 5 26 0 18-7 23-34-6 21-23 26-13 4-26 0Q90 111 84 90z" fill="rgba(36,24,18,.30)"/>
+                    <ellipse cx="90" cy="90" rx="8" ry="5" fill="rgba(244,114,182,.20)"/>
+                    <ellipse cx="150" cy="90" rx="8" ry="5" fill="rgba(244,114,182,.20)"/>
+                    <path d="M92 58q10-6 20-1M128 57q10-5 20 1" stroke="#241a16" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    <g class="av-eye"><ellipse cx="102" cy="72" rx="7.5" ry="8.5" fill="#fff"/><circle cx="103.5" cy="73" r="3.6" fill="#201612"/><circle cx="105" cy="71" r="1.3" fill="#fff"/></g>
+                    <g class="av-eye"><ellipse cx="138" cy="72" rx="7.5" ry="8.5" fill="#fff"/><circle cx="139.5" cy="73" r="3.6" fill="#201612"/><circle cx="141" cy="71" r="1.3" fill="#fff"/></g>
+                    <path d="M120 78q5 9-1 13 3 3 8 1" stroke="rgba(90,52,30,.65)" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    <path d="M103 97q8-7 17-2 9-5 17 2-8 5-17 3-9 2-17-3z" fill="#241a16"/>
+                    <path d="M107 105q13 10 26 0" stroke="#5b3423" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <g fill="#17121e">
+                      <path d="M75 64q-7-38 28-47 8-11 24-6 27-5 35 22 8 18-1 33-3-22-19-27 5-9-9-7-11-9-26-1-18-1-24 14-6 6-8 19z"/>
+                      <circle cx="87" cy="34" r="12"/><circle cx="104" cy="23" r="13"/><circle cx="123" cy="19" r="13"/>
+                      <circle cx="141" cy="23" r="12"/><circle cx="154" cy="35" r="11"/><circle cx="79" cy="49" r="10"/>
+                      <circle cx="161" cy="50" r="10"/>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="portrait-card">
+            <b>Gowthamraj Kumaravel</b>
+            <span>Full Stack Developer / AI Engineer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat reveal"><div class="num"><em data-count="45">0</em></div><p>Months of experience — 3 years 9 months building production software</p></div>
+        <div class="stat reveal d1"><div class="num"><em data-count="14">0</em></div><p>Legacy SharePoint Add-in apps rebuilt to SPFx + .NET 8, deployed worldwide</p></div>
+        <div class="stat reveal d2"><div class="num"><em data-count="23">0</em><em>+</em></div><p>Core technologies across frontend, backend, mobile, cloud and AI</p></div>
+        <div class="stat reveal d3"><div class="num"><em data-count="3">0</em></div><p>Certifications — Microsoft Azure AI, AZ-900 &amp; Meta Front-End</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- ABOUT / WHAT I BUILD -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">// 01 — what I build</span>
+        <h2>One developer,<br><span class="grad">the whole product.</span></h2>
+        <p>From database schema to pixel-perfect UI to the AI layer on top — I own features end to end and ship them to real users across the globe.</p>
+      </div>
+      <div class="bento">
+        <article class="tile wide reveal">
+          <span class="tile-icon ti-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>
+          <h3>Full-stack product engineering</h3>
+          <p>React, Next.js and TypeScript front ends backed by .NET 8, Node.js and NestJS APIs — microservices with Kafka, secure auth with Azure AD, and data layers from PostgreSQL to MongoDB.</p>
+          <div class="codebox"><span class="c">// how I ship</span>
+<span class="k">const</span> product = <span class="k">await</span> <span class="f">build</span>({
+  frontend: <span class="s">"React + TypeScript"</span>,
+  backend:  <span class="s">".NET 8 / NestJS"</span>,
+  ai:       <span class="s">"Azure OpenAI + RAG"</span>,
+});</div>
+        </article>
+        <article class="tile reveal d1">
+          <span class="tile-icon ti-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+          <h3>AI integration</h3>
+          <p>Practical AI inside real products — retrieval-augmented generation, embeddings, LangChain pipelines and AI agents that answer from your own data.</p>
+          <div class="rag"><span>Documents</span><b>→</b><span>Embeddings</span><b>→</b><span>Vector search</span><b>→</b><span>LLM answer</span></div>
+        </article>
+        <article class="tile reveal">
+          <span class="tile-icon ti-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></span>
+          <h3>Enterprise modernization</h3>
+          <p>Rebuilt 14 legacy SharePoint Add-in applications into modern SPFx React front ends with .NET 8 Web APIs — rolled out to users worldwide at McWane.</p>
+          <div class="tile-tags"><span>SPFx</span><span>SharePoint</span><span>Power BI</span><span>Power Apps</span><span>Power Automate</span></div>
+        </article>
+        <article class="tile reveal d1">
+          <span class="tile-icon ti-lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+          <h3>Mobile apps that ship</h3>
+          <p>Flutter apps published on the Play Store and App Store — with payments, SMS, Firebase and chatbot experiences built in.</p>
+          <div class="tile-tags"><span>Flutter</span><span>Firebase</span><span>Play Store</span><span>App Store</span></div>
+        </article>
+        <article class="tile wide reveal d2">
+          <span class="tile-icon ti-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 18a4.5 4.5 0 0 0 .4-8.97A6 6 0 0 0 6.2 10.6 4 4 0 0 0 7 18Z"/></svg></span>
+          <h3>Cloud-native delivery</h3>
+          <p>Azure and AWS from day one — Azure AD-secured applications, EC2/S3 deployments, and APIs designed to scale with the business, not against it.</p>
+          <div class="tile-tags"><span>Microsoft Azure</span><span>Azure AD</span><span>AWS EC2</span><span>AWS S3</span><span>SQL Server</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">// 02 — experience</span>
+        <h2>The journey <span class="grad">so far</span></h2>
+        <p>Healthcare platforms, enterprise modernization and global rollouts — each role added a new layer to the stack.</p>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="tl-fill" id="tlFill"></div>
+
+        <article class="job now reveal">
+          <span class="job-dot"></span>
+          <div class="job-card">
+            <div class="job-top">
+              <h3>Software Developer <span class="job-co">@ McWane India</span></h3>
+              <span class="job-when live">Jul 2024 — Present</span>
+            </div>
+            <ul>
+              <li><strong>Rebuilt 14 legacy SharePoint Add-in apps</strong> into SPFx React + TypeScript front ends with .NET 8 Web APIs, deployed to users worldwide.</li>
+              <li>Built the <strong>Sand Lab Database</strong>, <strong>Engineering Request Platform</strong> and <strong>Accounts Payable Tracker</strong> used by global teams.</li>
+              <li>Shipped an <strong>Azure AD-secured React application</strong> and Flutter apps published on the Play Store and App Store.</li>
+              <li>Automated reporting and workflows with <strong>Power BI, Power Apps and Power Automate</strong>.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <span class="job-dot"></span>
+          <div class="job-card">
+            <div class="job-top">
+              <h3>Software Developer <span class="job-co">@ Kanmalai Technologies</span></h3>
+              <span class="job-when">Jul 2023 — Jul 2024</span>
+            </div>
+            <div class="phase">
+              <h4>Cancer healthcare CRM <span>Jan 2024 — Jul 2024</span></h4>
+              <ul>
+                <li>Built CRM services for cancer care workflows as <strong>NestJS microservices</strong> communicating over <strong>Kafka</strong> event streams.</li>
+              </ul>
+            </div>
+            <div class="phase">
+              <h4>Dental healthcare platform <span>Jul 2023 — Jan 2024</span></h4>
+              <ul>
+                <li>Developed <strong>Flutter apps</strong> for dental healthcare with <strong>SMS, payments, Firebase and chatbot</strong> integrations.</li>
+                <li>Deployed and ran services on <strong>AWS EC2 and S3</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">// 03 — selected work</span>
+        <h2>Projects with <span class="grad">real users</span></h2>
+        <p>Production systems, not demos. Filter by domain and tap any project for the full story.</p>
+      </div>
+      <div class="filters" id="projFilters" role="group" aria-label="Filter projects"></div>
+      <div class="projects" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">// 04 — toolbox</span>
+        <h2>Skills across <span class="grad">the stack</span></h2>
+        <p>Filter by layer — from the interface users touch to the AI models working behind it.</p>
+      </div>
+      <div class="filters" id="skillFilters" role="group" aria-label="Filter skills"></div>
+      <div class="skill-grid" id="skillGrid"></div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section id="credentials">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">// 05 — credentials</span>
+        <h2>Certified &amp; <span class="grad">always learning</span></h2>
+      </div>
+      <div class="duo">
+        <div class="panel-box reveal">
+          <h3>Certifications</h3>
+          <div class="cert">
+            <span class="cert-badge" style="background:rgba(34,211,238,.13);color:var(--cyan)">AI</span>
+            <div><b>Microsoft Azure AI Cloud Developer Associate</b><span>Building AI solutions on Microsoft Azure</span></div>
+          </div>
+          <div class="cert">
+            <span class="cert-badge" style="background:rgba(139,92,246,.16);color:#c4b5fd">AZ</span>
+            <div><b>Microsoft Certified: Azure Fundamentals (AZ-900)</b><span>Cloud concepts, Azure services and architecture</span></div>
+          </div>
+          <div class="cert">
+            <span class="cert-badge" style="background:rgba(244,114,182,.13);color:var(--pink)">FE</span>
+            <div><b>Meta Front-End Developer</b><span>Modern front-end development with React</span></div>
+          </div>
+        </div>
+        <div class="panel-box reveal d1">
+          <h3>Education</h3>
+          <div class="edu">
+            <span class="when">2026</span>
+            <b>Applied AI / ML Essentials</b>
+            <span>IIT Patna Vishlesan i-Hub, via Masai</span>
+          </div>
+          <div class="edu">
+            <span class="when">2019 — 2022</span>
+            <b>B.E. — Sethu Institute of Technology</b>
+            <span class="cgpa">CGPA 8.9</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <span class="sec-tag">// 06 — what's next</span>
+        <h2>Let's build something<br><span class="grad">people love to use.</span></h2>
+        <p>I'm looking for my next role where full-stack engineering meets applied AI — in India or abroad, and I'm open to relocation.</p>
+        <div class="roles">
+          <span>Full Stack Developer</span>
+          <span>AI Engineer</span>
+          <span>Forward Deployed Engineer</span>
+        </div>
+        <div class="contact-ctas">
+          <a class="btn btn-primary" href="mailto:gowthamraj2392000@gmail.com">Start a conversation
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/gowthamraj-kumaravel-223149218" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/stoical_valyrian" target="_blank" rel="noopener">Instagram @stoical_valyrian</a>
+        </div>
+        <div class="email-row">
+          <code id="emailText">gowthamraj2392000@gmail.com</code>
+          <button class="copy-btn" id="copyEmail" type="button">Copy email</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> Gowthamraj Kumaravel · Coimbatore, India</span>
+    <span>
+      <a href="https://www.linkedin.com/in/gowthamraj-kumaravel-223149218" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://www.instagram.com/stoical_valyrian" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="mailto:gowthamraj2392000@gmail.com">Email</a> ·
+      <a href="#top">Back to top ↑</a>
+    </span>
+  </div>
+</footer>
+
+<!-- running avatar companion: runs along the bottom as you scroll, stops and presents each section -->
+<div id="buddy" class="dir-right is-presenting">
+  <div class="buddy-track" aria-hidden="true"><span class="buddy-track-fill" id="buddyFill"></span></div>
+  <div id="buddyMover">
+    <div id="buddyBubble" role="status" aria-live="polite">
+      <span class="bb-label" id="bbLabel">Hello</span>
+      <h3 id="bbTitle">That's me!</h3>
+      <p id="bbText"></p>
+      <div class="bb-dots" id="bbDots" aria-hidden="true"></div>
+      <button id="buddyClose" type="button" aria-label="Dismiss avatar message">✕</button>
+    </div>
+    <div id="buddyLean">
+      <span class="speed-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button id="buddyBtn" type="button" aria-label="Gowtham's avatar guide — tap to show or hide section info">
+        <svg class="avatar-svg" viewBox="0 0 240 330" aria-hidden="true" focusable="false">
+          <ellipse class="av-shadow" cx="120" cy="314" rx="54" ry="9" fill="rgba(0,0,0,.4)"/>
+          <g class="av-body">
+            <g class="leg-l">
+              <path d="M92 196h27l-3 90H95z" fill="#232c4d"/>
+              <path d="M93 284h24q4 0 4 6v10q0 6-6 6H89q-8 0-7-8 1-10 11-14z" fill="#22d3ee"/>
+              <rect x="81" y="303" width="41" height="7" rx="3.5" fill="#eef1ff"/>
+            </g>
+            <g class="leg-r">
+              <path d="M121 196h27l3 90h-21z" fill="#1b2340"/>
+              <path d="M147 284h-24q-4 0-4 6v10q0 6 6 6h26q8 0 7-8-1-10-11-14z" fill="#f472b6"/>
+              <rect x="118" y="303" width="41" height="7" rx="3.5" fill="#eef1ff"/>
+            </g>
+            <g class="arm-l">
+              <path d="M78 126q-20 7-22 34l5 48q2 11 13 10l11-2V150q0-20-7-24z" fill="#a7abd4"/>
+              <path d="M61 198l24-3 1 14-24 3z" fill="#8f96c4"/>
+              <circle cx="72" cy="224" r="11.5" fill="#b5794e"/>
+            </g>
+            <g class="arm-r">
+              <path d="M162 126q20 7 22 34l-5 48q-2 11-13 10l-11-2V150q0-20 7-24z" fill="#a7abd4"/>
+              <path d="M179 198l-24-3-1 14 24 3z" fill="#8f96c4"/>
+              <circle cx="168" cy="224" r="11.5" fill="#b5794e"/>
+              <circle cx="177" cy="215" r="5" fill="#b5794e"/>
+            </g>
+            <rect x="107" y="100" width="26" height="28" rx="9" fill="#9c6540"/>
+            <path d="M90 120h60l7 96H83z" fill="#f4f6ff"/>
+            <path d="M120 116l-33 9q-17 6-18 32l5 66q1 10 12 9l19-2 5-80q2-22 10-34z" fill="#b9bde0"/>
+            <path d="M120 116l33 9q17 6 18 32l-5 66q-1 10-12 9l-19-2-5-80q-2-22-10-34z" fill="#aeb3d9"/>
+            <path d="M120 116l-15 4 9 30 6-18z" fill="#8f96c4"/>
+            <path d="M120 116l15 4-9 30-6-18z" fill="#7e86b8"/>
+            <path d="M104 122q16 12 32 0l-4 14q-12 7-24 0z" fill="#e3e7ff"/>
+            <rect x="146" y="166" width="13" height="9" rx="2" transform="rotate(-8 152 170)" fill="#f472b6"/>
+            <circle cx="106" cy="196" r="3.4" fill="#6d74a8"/>
+            <circle cx="134" cy="196" r="3.4" fill="#6d74a8"/>
+            <g class="av-head">
+              <circle cx="77" cy="78" r="9.5" fill="#a66a42"/>
+              <circle cx="163" cy="78" r="9.5" fill="#a66a42"/>
+              <path d="M78 64q0-36 42-36t42 36q0 44-25 58-17 9-34 0Q78 108 78 64z" fill="#b5794e"/>
+              <path d="M84 90q5 27 23 34 13 5 26 0 18-7 23-34-6 21-23 26-13 4-26 0Q90 111 84 90z" fill="rgba(36,24,18,.30)"/>
+              <ellipse cx="90" cy="90" rx="8" ry="5" fill="rgba(244,114,182,.20)"/>
+              <ellipse cx="150" cy="90" rx="8" ry="5" fill="rgba(244,114,182,.20)"/>
+              <path d="M92 58q10-6 20-1M128 57q10-5 20 1" stroke="#241a16" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <g class="av-eye"><ellipse cx="102" cy="72" rx="7.5" ry="8.5" fill="#fff"/><circle cx="103.5" cy="73" r="3.6" fill="#201612"/><circle cx="105" cy="71" r="1.3" fill="#fff"/></g>
+              <g class="av-eye"><ellipse cx="138" cy="72" rx="7.5" ry="8.5" fill="#fff"/><circle cx="139.5" cy="73" r="3.6" fill="#201612"/><circle cx="141" cy="71" r="1.3" fill="#fff"/></g>
+              <path d="M120 78q5 9-1 13 3 3 8 1" stroke="rgba(90,52,30,.65)" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M103 97q8-7 17-2 9-5 17 2-8 5-17 3-9 2-17-3z" fill="#241a16"/>
+              <path d="M107 105q13 10 26 0" stroke="#5b3423" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <g fill="#17121e">
+                <path d="M75 64q-7-38 28-47 8-11 24-6 27-5 35 22 8 18-1 33-3-22-19-27 5-9-9-7-11-9-26-1-18-1-24 14-6 6-8 19z"/>
+                <circle cx="87" cy="34" r="12"/><circle cx="104" cy="23" r="13"/><circle cx="123" cy="19" r="13"/>
+                <circle cx="141" cy="23" r="12"/><circle cx="154" cy="35" r="11"/><circle cx="79" cy="49" r="10"/>
+                <circle cx="161" cy="50" r="10"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close project details">✕</button>
+    <span class="proj-cat" id="modalCat"></span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <ul id="modalPoints"></ul>
+    <div class="proj-tags" id="modalTags"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- data ---------- */
+var PROJECTS = [
+ {cat:"Enterprise", title:"SharePoint Modernization Program",
+  desc:"A global modernization effort at McWane India: 14 legacy SharePoint Add-in applications rebuilt from scratch as modern SPFx web parts with React and TypeScript, backed by .NET 8 Web APIs.",
+  points:["14 legacy Add-in apps migrated to SPFx + React + TypeScript",".NET 8 Web API backends replacing legacy server code","Deployed to users worldwide across McWane operations"],
+  tags:["SPFx","React","TypeScript",".NET 8","SharePoint"]},
+ {cat:"Enterprise", title:"Engineering Request Platform",
+  desc:"A platform for raising, tracking and approving engineering requests across global teams — replacing manual, email-driven workflows with a structured digital process.",
+  points:["End-to-end request lifecycle with approvals","Built for worldwide engineering teams at McWane","Modern React front end with .NET 8 APIs"],
+  tags:["React",".NET 8","SharePoint","SQL Server"]},
+ {cat:"Enterprise", title:"Sand Lab Database",
+  desc:"A dedicated database application for sand lab operations, giving lab teams a reliable system to record, search and report test data.",
+  points:["Purpose-built data capture for lab workflows","Searchable records replacing scattered files","Part of McWane's global application suite"],
+  tags:["React","TypeScript",".NET 8","SQL Server"]},
+ {cat:"Enterprise", title:"Accounts Payable Tracker",
+  desc:"A tracking system for accounts payable that brings visibility to invoices and payment status for finance teams.",
+  points:["Invoice and payment status in one place","Workflow visibility for finance stakeholders","Power Platform reporting and automation"],
+  tags:["Power Apps","Power Automate","Power BI","SharePoint"]},
+ {cat:"Healthcare", title:"Cancer Healthcare CRM",
+  desc:"CRM services supporting cancer care workflows at Kanmalai Technologies, architected as NestJS microservices communicating through Kafka event streams.",
+  points:["NestJS microservices architecture","Kafka-based event-driven communication","Domain workflows for cancer healthcare"],
+  tags:["NestJS","Kafka","Node.js","Microservices"]},
+ {cat:"Healthcare", title:"Dental Healthcare Apps",
+  desc:"Flutter applications for dental healthcare with patient-facing features — SMS notifications, payments, Firebase services and a chatbot — running on AWS.",
+  points:["Cross-platform Flutter apps for dental care","SMS, payment and Firebase integrations","In-app chatbot experience","Deployed on AWS EC2 with S3 storage"],
+  tags:["Flutter","Firebase","AWS EC2","AWS S3","Chatbot"]},
+ {cat:"Mobile", title:"Flutter Apps on the Stores",
+  desc:"Production Flutter applications published on both the Play Store and the App Store during my time at McWane India — from build to store release.",
+  points:["Published on Google Play Store","Published on Apple App Store","Shared codebase, native-quality experience"],
+  tags:["Flutter","Play Store","App Store"]},
+ {cat:"AI & Cloud", title:"Azure AD-Secured React App",
+  desc:"An enterprise React application secured with Azure Active Directory, giving the organization single sign-on and role-based access out of the box.",
+  points:["Azure AD authentication and access control","Enterprise-grade security for internal users","React + TypeScript front end"],
+  tags:["React","Azure AD","Microsoft Azure","TypeScript"]}
+];
+
+var SKILLS = [
+ {group:"Languages", icon:"ti-cyan", items:["JavaScript","TypeScript","Python","C#"]},
+ {group:"Frontend", icon:"ti-pink", items:["React","Next.js","SPFx","SharePoint"]},
+ {group:"Backend", icon:"ti-violet", items:[".NET 8","Node.js","Express","NestJS"]},
+ {group:"Mobile", icon:"ti-lime", items:["Flutter"]},
+ {group:"Cloud & Data", icon:"ti-cyan", items:["Microsoft Azure","AWS","PostgreSQL","MySQL","MongoDB","SQL Server"]},
+ {group:"AI", icon:"ti-violet", items:["Azure OpenAI","RAG","Embeddings","LangChain","AI Agents"]}
+];
+var ICONS = {
+ "ti-cyan":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>',
+ "ti-pink":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>',
+ "ti-violet":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>',
+ "ti-lime":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>'
+};
+
+/* ---------- marquee ---------- */
+var words = ["React","TypeScript",".NET 8","Azure OpenAI","RAG","Flutter","NestJS","Next.js","Kafka","LangChain","AI Agents","Microsoft Azure","AWS","Python"];
+var track = document.getElementById("marqueeTrack");
+var half = words.map(function(w){return "<span>"+w+"</span>"}).join("");
+track.innerHTML = half + half;
+
+/* ---------- role rotator ---------- */
+var roles = ["Full Stack Developer","AI Engineer","Forward Deployed Engineer","React + .NET 8 Builder","Flutter App Developer"];
+var roleEl = document.getElementById("roleText");
+if(!reduced){
+  var ri=0, ci=roles[0].length, deleting=false;
+  (function tick(){
+    var word = roles[ri];
+    if(!deleting){
+      ci++;
+      if(ci>=word.length){ ci=word.length; deleting=true; roleEl.textContent=word; setTimeout(tick,1900); return; }
+    } else {
+      ci--;
+      if(ci<=0){ ci=0; deleting=false; ri=(ri+1)%roles.length; }
+    }
+    roleEl.textContent = roles[ri].slice(0,ci);
+    setTimeout(tick, deleting?34:72);
+  })();
+}
+
+/* ---------- projects ---------- */
+var grid = document.getElementById("projectGrid");
+PROJECTS.forEach(function(p,i){
+  var b=document.createElement("button");
+  b.type="button"; b.className="proj reveal"; b.dataset.cat=p.cat;
+  b.setAttribute("aria-label","View details: "+p.title);
+  b.innerHTML='<span class="proj-cat">'+p.cat+'</span><h3>'+p.title+'</h3><p>'+p.desc+'</p>'+
+    '<span class="proj-tags">'+p.tags.map(function(t){return "<span>"+t+"</span>"}).join("")+'</span>'+
+    '<span class="proj-more">View story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+  b.addEventListener("click",function(){ openModal(i); });
+  grid.appendChild(b);
+});
+function makeFilters(elId, cats, onPick){
+  var el=document.getElementById(elId);
+  cats.forEach(function(c,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="filter-btn"+(i===0?" on":""); b.textContent=c;
+    b.addEventListener("click",function(){
+      el.querySelectorAll(".filter-btn").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on"); onPick(c);
+    });
+    el.appendChild(b);
+  });
+}
+var projCats=["All"].concat(PROJECTS.map(function(p){return p.cat}).filter(function(v,i,a){return a.indexOf(v)===i}));
+makeFilters("projFilters", projCats, function(c){
+  grid.querySelectorAll(".proj").forEach(function(card){
+    var show = c==="All" || card.dataset.cat===c;
+    card.classList.toggle("hide",!show);
+    if(show){ card.classList.add("in"); }
+  });
+});
+
+/* ---------- skills ---------- */
+var sgrid=document.getElementById("skillGrid");
+SKILLS.forEach(function(s){
+  var d=document.createElement("div");
+  d.className="skill-group reveal"; d.dataset.group=s.group;
+  d.innerHTML='<h3><span class="tile-icon '+s.icon+'">'+ICONS[s.icon]+'</span>'+s.group+'</h3>'+
+    '<div class="skill-chips">'+s.items.map(function(i){return "<span>"+i+"</span>"}).join("")+"</div>";
+  sgrid.appendChild(d);
+});
+makeFilters("skillFilters", ["All"].concat(SKILLS.map(function(s){return s.group})), function(c){
+  sgrid.querySelectorAll(".skill-group").forEach(function(card){
+    var show = c==="All" || card.dataset.group===c;
+    card.classList.toggle("hide",!show);
+    if(show){ card.classList.add("in"); }
+  });
+});
+
+/* ---------- modal ---------- */
+var back=document.getElementById("modalBack");
+function openModal(i){
+  var p=PROJECTS[i];
+  document.getElementById("modalCat").textContent=p.cat;
+  document.getElementById("modalTitle").textContent=p.title;
+  document.getElementById("modalDesc").textContent=p.desc;
+  document.getElementById("modalPoints").innerHTML=p.points.map(function(x){return "<li>"+x+"</li>"}).join("");
+  document.getElementById("modalTags").innerHTML=p.tags.map(function(t){return "<span>"+t+"</span>"}).join("");
+  back.classList.add("open");
+  document.body.style.overflow="hidden";
+  document.getElementById("modalClose").focus();
+}
+function closeModal(){ back.classList.remove("open"); document.body.style.overflow=""; }
+document.getElementById("modalClose").addEventListener("click",closeModal);
+back.addEventListener("click",function(e){ if(e.target===back) closeModal(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeModal(); });
+
+/* ---------- copy email ---------- */
+var copyBtn=document.getElementById("copyEmail");
+copyBtn.addEventListener("click",function(){
+  var email=document.getElementById("emailText").textContent.trim();
+  function done(){ copyBtn.textContent="Copied ✓"; setTimeout(function(){copyBtn.textContent="Copy email"},2000); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(email).then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=email; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand("copy");done();}catch(e){}
+    document.body.removeChild(ta);
+  }
+});
+
+/* ---------- reveal + count-up ---------- */
+var revealEls=Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+function checkReveals(){
+  var vh=window.innerHeight||document.documentElement.clientHeight;
+  revealEls=revealEls.filter(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top < vh*0.94 && r.bottom > -80){ el.classList.add("in"); return false; }
+    return true;
+  });
+}
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  },{threshold:0,rootMargin:"0px 0px -6% 0px"});
+  revealEls.forEach(function(el){ io.observe(el); });
+}
+checkReveals();
+window.addEventListener("scroll",checkReveals,{passive:true});
+window.addEventListener("resize",checkReveals);
+/* safety net: never leave content hidden */
+var revealTimer=setInterval(function(){
+  checkReveals();
+  if(!revealEls.length) clearInterval(revealTimer);
+},500);
+
+
+var cio=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(!en.isIntersecting) return;
+    cio.unobserve(en.target);
+    var el=en.target, target=parseFloat(el.dataset.count), dec=parseInt(el.dataset.dec||"0",10);
+    if(reduced){ el.textContent=target.toFixed(dec); return; }
+    var start=null;
+    function step(ts){
+      if(!start) start=ts;
+      var p=Math.min((ts-start)/1400,1), eased=1-Math.pow(1-p,3);
+      el.textContent=(target*eased).toFixed(dec);
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+},{threshold:.5});
+document.querySelectorAll("[data-count]").forEach(function(el){ cio.observe(el); });
+
+/* ---------- scroll: progress, timeline fill, nav ---------- */
+var progress=document.getElementById("progress"), tl=document.getElementById("timeline"), tlFill=document.getElementById("tlFill");
+var navLinks=document.querySelectorAll(".nav-links a");
+var sections=["about","experience","projects","skills","credentials"].map(function(id){return document.getElementById(id)});
+function onScroll(){
+  var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+  progress.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+  if(tl){
+    var r=tl.getBoundingClientRect(), vh=window.innerHeight;
+    var p=Math.min(Math.max((vh*0.75-r.top)/r.height,0),1);
+    tlFill.style.height=(p*(r.height-16))+"px";
+  }
+  var current="";
+  sections.forEach(function(s){ if(s && s.getBoundingClientRect().top<160) current=s.id; });
+  navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href")==="#"+current); });
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+onScroll();
+
+/* ---------- spotlight + portrait tilt ---------- */
+var spot=document.getElementById("spot");
+if(window.matchMedia("(pointer:fine)").matches && !reduced){
+  window.addEventListener("pointermove",function(e){
+    spot.style.left=e.clientX+"px"; spot.style.top=e.clientY+"px";
+  },{passive:true});
+  var zone=document.getElementById("portraitZone");
+  zone.addEventListener("pointermove",function(e){
+    var r=zone.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    zone.style.transform="perspective(900px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg)";
+  });
+  zone.addEventListener("pointerleave",function(){ zone.style.transform=""; });
+  zone.style.transition="transform .35s ease";
+}
+
+/* ---------- neural network canvas ---------- */
+var canvas=document.getElementById("net");
+if(canvas && !reduced){
+  var ctx=canvas.getContext("2d"), pts=[], W=0, H=0, mouse={x:-999,y:-999};
+  function resize(){
+    var r=canvas.parentElement.getBoundingClientRect();
+    W=canvas.width=r.width; H=canvas.height=r.height;
+    var n=Math.min(85, Math.floor(W*H/16000));
+    pts=[];
+    for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.7});
+  }
+  resize();
+  window.addEventListener("resize",resize);
+  canvas.parentElement.addEventListener("pointermove",function(e){
+    var r=canvas.getBoundingClientRect();
+    mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top;
+  },{passive:true});
+  canvas.parentElement.addEventListener("pointerleave",function(){mouse.x=-999;mouse.y=-999});
+  (function draw(){
+    ctx.clearRect(0,0,W,H);
+    var i,j,p,q,dx,dy,d;
+    for(i=0;i<pts.length;i++){
+      p=pts[i];
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      dx=p.x-mouse.x; dy=p.y-mouse.y; d=Math.sqrt(dx*dx+dy*dy);
+      if(d<130 && d>0){ p.x+=dx/d*.7; p.y+=dy/d*.7; }
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle="rgba(148,197,255,.75)"; ctx.fill();
+      for(j=i+1;j<pts.length;j++){
+        q=pts[j]; dx=p.x-q.x; dy=p.y-q.y; d=dx*dx+dy*dy;
+        if(d<15000){
+          ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle="rgba(124,110,246,"+(0.20*(1-d/15000))+")";
+          ctx.lineWidth=1; ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  })();
+}
+
+/* ---------- running avatar companion ---------- */
+(function(){
+  var buddy=document.getElementById("buddy"),
+      mover=document.getElementById("buddyMover"),
+      bubble=document.getElementById("buddyBubble"),
+      fill=document.getElementById("buddyFill"),
+      label=document.getElementById("bbLabel"),
+      title=document.getElementById("bbTitle"),
+      text=document.getElementById("bbText"),
+      dots=document.getElementById("bbDots");
+  if(!buddy||!mover) return;
+
+  var STOPS=[
+    {el:document.querySelector(".hero"), label:"Hello · 1 of 7", title:"That's me!",
+     text:"I'm Gowthamraj — Full Stack Developer & AI Engineer from Coimbatore. Scroll down and I'll run along, introducing every section."},
+    {el:document.getElementById("about"), label:"What I build · 2 of 7", title:"One developer, the whole product",
+     text:"React + .NET 8 platforms, Flutter apps on both stores, and AI with Azure OpenAI, RAG and agents — end to end."},
+    {el:document.getElementById("experience"), label:"Experience · 3 of 7", title:"My journey so far",
+     text:"Now at McWane India — I rebuilt 14 legacy SharePoint apps for users worldwide. Before that, healthcare platforms at Kanmalai Technologies."},
+    {el:document.getElementById("projects"), label:"Projects · 4 of 7", title:"Work with real users",
+     text:"8 production projects — enterprise platforms, cancer & dental healthcare, store-published apps. Tap any card for its full story."},
+    {el:document.getElementById("skills"), label:"Skills · 5 of 7", title:"My toolbox",
+     text:"23+ technologies: TypeScript, Python, C#, React, .NET 8, Flutter, Azure, AWS — and an AI layer on top."},
+    {el:document.getElementById("credentials"), label:"Credentials · 6 of 7", title:"Certified & learning",
+     text:"Microsoft Azure AI, AZ-900 and Meta Front-End certified, plus Applied AI/ML Essentials from IIT Patna i-Hub."},
+    {el:document.getElementById("contact"), label:"Contact · 7 of 7", title:"Let's talk!",
+     text:"Open to Full Stack, AI Engineer and Forward Deployed roles in India or abroad. Email or LinkedIn — the links are right here."}
+  ];
+  STOPS.forEach(function(){ var i=document.createElement("i"); dots.appendChild(i); });
+  var dotEls=dots.querySelectorAll("i");
+
+  var active=0, dismissedFor=-1, running=false, scrolling=false, scrollTimer=null,
+      lastY=window.scrollY||0, progress=0, shown=false, hasScrolled=false;
+
+  function setStop(i){
+    if(i===active && title.textContent) { /* still refresh dots below */ }
+    active=i;
+    label.textContent=STOPS[i].label;
+    title.textContent=STOPS[i].title;
+    text.textContent=STOPS[i].text;
+    dotEls.forEach(function(d,j){ d.classList.toggle("on", j===i); });
+    if(!running) maybeShow();
+  }
+  function maybeShow(force){
+    /* don't cover the hero actions on first load — appear once the
+       visitor has scrolled and stopped, or when they tap the avatar */
+    if(dismissedFor===active) return;
+    if(!force && !hasScrolled) return;
+    bubble.classList.add("show"); shown=true;
+  }
+  function hideBubble(){ bubble.classList.remove("show"); shown=false; }
+
+  /* which section is at the centre of the screen */
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var i=STOPS.findIndex(function(s){ return s.el===en.target; });
+          if(i>-1 && i!==active) setStop(i);
+        }
+      });
+    },{rootMargin:"-38% 0px -52% 0px",threshold:0});
+    STOPS.forEach(function(s){ if(s.el) io.observe(s.el); });
+  }
+  setStop(0);
+  hideBubble();
+
+  document.getElementById("buddyClose").addEventListener("click",function(){
+    dismissedFor=active; hideBubble();
+  });
+  document.getElementById("buddyBtn").addEventListener("click",function(){
+    if(shown){ dismissedFor=active; hideBubble(); }
+    else { dismissedFor=-1; maybeShow(true); }
+  });
+
+  window.addEventListener("scroll",function(){
+    var y=window.scrollY||0, delta=y-lastY; lastY=y;
+    if(Math.abs(delta)>1){
+      hasScrolled=true;
+      buddy.classList.toggle("dir-right", delta>0);
+      buddy.classList.toggle("dir-left", delta<0);
+      var speed=Math.min(1, Math.abs(delta)/70);
+      buddy.style.setProperty("--run-speed", (0.44-0.26*speed).toFixed(2)+"s");
+    }
+    scrolling=true;
+    clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(function(){ scrolling=false; },190);
+  },{passive:true});
+
+  function frame(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var target=max>0 ? Math.min(1,Math.max(0,(window.scrollY||0)/max)) : 0;
+    if(reduced) progress=target;
+    else progress += (target-progress)*0.085;
+    if(Math.abs(target-progress)<0.0004) progress=target;
+
+    var vw=window.innerWidth, bw=mover.offsetWidth||96;
+    var x=14 + progress*Math.max(0, vw-bw-28);
+    mover.style.transform="translate3d("+x.toFixed(1)+"px,0,0)";
+    fill.style.width=(progress*100)+"%";
+
+    /* keep the speech bubble inside the viewport */
+    var bubbleW=bubble.offsetWidth||(vw<=640?Math.min(228,vw*0.74):262), cx=x+bw/2;
+    var left=Math.min(Math.max(cx-bubbleW/2,10), Math.max(10,vw-bubbleW-10));
+    bubble.style.setProperty("--bubble-shift", ((left+bubbleW/2)-cx).toFixed(1)+"px");
+
+    var moving = !reduced && (scrolling || Math.abs(target-progress)>0.0015);
+    if(moving && !running){
+      running=true;
+      buddy.classList.add("is-running");
+      buddy.classList.remove("is-presenting");
+      hideBubble();
+    } else if(!moving && running){
+      running=false;
+      buddy.classList.remove("is-running");
+      buddy.classList.add("is-presenting");
+      maybeShow();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+document.getElementById("year").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
